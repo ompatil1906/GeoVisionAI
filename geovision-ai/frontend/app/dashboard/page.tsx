@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AlertCircle, Flame, Layers3, Loader2, Play, Radar, Waves } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -212,18 +213,39 @@ function VisualPanel({ result }: { result: AnalysisResponse | null }) {
       <div className="mt-3 grid gap-3">
         {overlay ? (
           <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-            <img src={`${API_BASE_URL}${overlay}`} alt="Analysis overlay" className="h-64 w-full object-cover" />
+            <Image
+              src={`${API_BASE_URL}${overlay}`}
+              alt="Analysis overlay"
+              width={900}
+              height={520}
+              unoptimized
+              className="h-64 w-full object-cover"
+            />
             <figcaption className="px-3 py-2 text-xs font-medium text-slate-600">Overlay</figcaption>
           </figure>
         ) : (
           <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-            <img src={`${API_BASE_URL}${result.input_url}`} alt="Uploaded image" className="h-64 w-full object-cover" />
+            <Image
+              src={`${API_BASE_URL}${result.input_url}`}
+              alt="Uploaded image"
+              width={900}
+              height={520}
+              unoptimized
+              className="h-64 w-full object-cover"
+            />
             <figcaption className="px-3 py-2 text-xs font-medium text-slate-600">Input image</figcaption>
           </figure>
         )}
         {mask ? (
           <figure className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-            <img src={`${API_BASE_URL}${mask}`} alt="Analysis mask or heatmap" className="h-64 w-full object-cover" />
+            <Image
+              src={`${API_BASE_URL}${mask}`}
+              alt="Analysis mask or heatmap"
+              width={900}
+              height={520}
+              unoptimized
+              className="h-64 w-full object-cover"
+            />
             <figcaption className="px-3 py-2 text-xs font-medium text-slate-600">Mask / Heatmap</figcaption>
           </figure>
         ) : null}

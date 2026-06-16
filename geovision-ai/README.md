@@ -97,6 +97,8 @@ geovision-ai/
 
 ## Local Setup
 
+Use Python 3.11 for the backend. The Docker image uses Python 3.11, and the pinned PyTorch/Rasterio wheels are verified against that version.
+
 Create demo sample images:
 
 ```bash
@@ -117,6 +119,12 @@ Frontend:
 cd frontend
 npm install
 npm run dev
+```
+
+Smoke-test the API against the bundled sample images:
+
+```bash
+backend/venv/bin/python scripts/smoke_test_api.py
 ```
 
 Open:
@@ -210,4 +218,3 @@ Built GeoVision AI, an end-to-end satellite intelligence platform using FastAPI,
 - Walk through backend modularity: routes call services, services call ML/image utilities, outputs are persisted and served statically.
 - Describe how Docker Compose moves local SQLite development to PostgreSQL/PostGIS-ready deployment.
 - Be clear that portfolio demo images are synthetic and that scientific validation requires labeled datasets and field-calibrated thresholds.
-

@@ -67,11 +67,12 @@ class Canvas:
             x0, y0 = start
             x1, y1 = end
             steps = max(abs(x1 - x0), abs(y1 - y0), 1)
-            for step in range(steps + 1):
+            stride = max(1, radius // 3)
+            for step in range(0, steps + 1, stride):
                 t = step / steps
                 x = round(x0 + (x1 - x0) * t)
                 y = round(y0 + (y1 - y0) * t)
-                self.ellipse(x - radius, y - radius, x + radius, y + radius, color, alpha)
+                self.rect(x - radius, y - radius, x + radius, y + radius, color, alpha)
 
     def save_png(self, path: Path) -> None:
         def chunk(kind: bytes, payload: bytes) -> bytes:
