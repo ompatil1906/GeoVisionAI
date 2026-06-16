@@ -1,0 +1,29 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.hero-visual {
+  background-image:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.66), rgba(15, 23, 42, 0.20)),
+    url("/satellite-hero.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.leaflet-container {
+  min-height: 360px;
+  width: 100%;
+}
+
